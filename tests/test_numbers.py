@@ -166,3 +166,28 @@ def test_site_has_numeric_code():
     for lang, hint in hints.items():
         assert hint in files[f"{lang}/index.html"].decode()
     assert "numeric code" in files["index.html"].decode()
+
+
+def _gap_base(tmp_path, sparse):
+    codes = {("RENT", "DR"): [entry("RENT-DR-001", "COPY_OLD", number="003-001-001"), entry("RENT-DR-003", "COPY_BAD", number="003-001-003")]}
+    ns = {"RENT": {"title": "Rent", "number": "003", "areas": {"DR": "x"}, "area_numbers": {"DR": "001"}}}
+    if sparse:
+        ns["RENT"]["sparse_areas"] = ["DR"]
+    return write_source(tmp_path, codes, ns)
+
+
+def test_validator_rejects_gaps_by_default(tmp_path):
+    assert any("без пропусков" in e for e in validate.validate(_gap_base(tmp_path, False)))
+
+
+def test_validator_allows_gaps_only_in_sparse_areas(tmp_path):
+    assert validate.validate(_gap_base(tmp_path, True)) == []
+
+
+def test_validator_sparse_area_must_be_declared(tmp_path):
+    root = _gap_base(tmp_path, True)
+    path = root / "namespaces.json"
+    data = json.loads(path.read_text("utf-8"))
+    data["RENT"]["sparse_areas"] = ["NOPE"]
+    path.write_text(json.dumps(data), "utf-8")
+    assert any("sparse_areas" in e and "NOPE" in e for e in validate.validate(root))
