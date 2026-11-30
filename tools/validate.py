@@ -65,7 +65,14 @@ def validate(root: Path = ROOT) -> list[str]:
                 deprecated.add(entry.get("code", ""))
             if "replaced_by" in entry:
                 replacements.append((f"{rel}: {entry.get('code', '?')}", entry.get("code", ""), entry["replaced_by"]))
+    sparse = {(ns, a) for ns, info in namespaces.items() for a in info.get("sparse_areas", [])}
+    for ns, info in namespaces.items():
+        for a in info.get("sparse_areas", []):
+            if a not in info.get("areas", {}):
+                errors.append(f"namespaces.json: sparse_areas {ns}: область {a} не объявлена")
     for (ns, area), nums in numbers.items():
+        if (ns, area) in sparse:  # область из sparse_areas (решение владельца 30.11.2026): номера уникальны, пропуски разрешены
+            continue
         if sorted(nums) != list(range(1, len(nums) + 1)):
             errors.append(f"{ns}-{area}: номера должны идти с 001 без пропусков, сейчас {sorted(nums)}")
     for where, target in refs:
