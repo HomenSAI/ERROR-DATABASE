@@ -807,6 +807,113 @@
         "prep",
         "approval"
       ]
+    },
+    {
+      "code": "JP-PREP-016",
+      "number": "004-005-016",
+      "key": "JP_SUBJECT_TOO_LONG",
+      "aliases": [
+        "subject.subject_too_long"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Тема письма слишком длинная",
+        "uk": "Тема листа задовга",
+        "en": "The subject line is too long",
+        "de": "Der Betreff ist zu lang"
+      },
+      "cause": {
+        "ru": "Тема письма длиннее {limit} знаков.",
+        "uk": "Тема листа довша за {limit} знаків.",
+        "en": "The subject is longer than {limit} characters.",
+        "de": "Der Betreff ist länger als {limit} Zeichen."
+      },
+      "action": {
+        "ru": "1. Сократите тему письма.\n2. Сохраните письмо.",
+        "uk": "1. Скоротіть тему листа.\n2. Збережіть лист.",
+        "en": "1. Shorten the subject.\n2. Save the letter.",
+        "de": "1. Kürzen Sie den Betreff.\n2. Speichern Sie das Anschreiben."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-PREP-016",
+      "since": "1.9.0",
+      "tags": [
+        "letter"
+      ],
+      "params": {
+        "limit": "int"
+      }
+    },
+    {
+      "code": "JP-PREP-017",
+      "number": "004-005-017",
+      "key": "JP_TEMPLATE_TEXT_MARK_MISSING",
+      "aliases": [
+        "missing_marker"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "В шаблоне нет метки текста",
+        "uk": "У шаблоні немає мітки тексту",
+        "en": "The template has no text marker",
+        "de": "In der Vorlage fehlt die Textmarke"
+      },
+      "cause": {
+        "ru": "Метки нет или она написана с ошибкой, поэтому документ получился бы пустым бланком.",
+        "uk": "Мітки немає або її написано з помилкою, тому документ вийшов би порожнім бланком.",
+        "en": "The marker is missing or misspelled, so the document would be an empty form.",
+        "de": "Die Marke fehlt oder ist falsch geschrieben, daher wäre das Dokument ein leeres Formular."
+      },
+      "action": {
+        "ru": "1. Откройте шаблон в Word.\n2. Вставьте метку из подсказки туда, где должен стоять текст.\n3. Загрузите новую версию шаблона.",
+        "uk": "1. Відкрийте шаблон у Word.\n2. Вставте мітку з підказки туди, де має стояти текст.\n3. Завантажте нову версію шаблону.",
+        "en": "1. Open the template in Word.\n2. Insert the marker shown in the hint where the text belongs.\n3. Upload a new version of the template.",
+        "de": "1. Öffnen Sie die Vorlage in Word.\n2. Fügen Sie die Marke aus dem Hinweis dort ein, wo der Text stehen soll.\n3. Laden Sie eine neue Version der Vorlage hoch."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-PREP-017",
+      "since": "1.9.0",
+      "tags": [
+        "templates"
+      ]
     }
   ]
 }

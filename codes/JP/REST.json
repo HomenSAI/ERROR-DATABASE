@@ -432,6 +432,110 @@
         "restore",
         "drafts"
       ]
+    },
+    {
+      "code": "JP-REST-009",
+      "number": "004-013-009",
+      "key": "JP_REST_ITEM_DECLINED",
+      "aliases": [
+        "restored_abandoned"
+      ],
+      "level": "info",
+      "audience": "user",
+      "title": {
+        "ru": "Вы отказались от этого восстановленного письма",
+        "uk": "Ви відмовилися від цього відновленого листа",
+        "en": "You declined this restored letter",
+        "de": "Sie haben dieses wiederhergestellte Anschreiben abgelehnt"
+      },
+      "cause": {
+        "ru": "Письмо, от которого вы отказались после восстановления, не отправляется.",
+        "uk": "Лист, від якого ви відмовилися після відновлення, не надсилається.",
+        "en": "A letter you declined after a restore is not sent.",
+        "de": "Ein Anschreiben, das Sie nach der Wiederherstellung abgelehnt haben, wird nicht gesendet."
+      },
+      "action": {
+        "ru": "1. Откройте экран восстановления.\n2. Если письмо всё же нужно, отмените отказ.",
+        "uk": "1. Відкрийте екран відновлення.\n2. Якщо лист усе ж потрібен, скасуйте відмову.",
+        "en": "1. Open the restore screen.\n2. If you still need the letter, undo the refusal.",
+        "de": "1. Öffnen Sie die Wiederherstellungsseite.\n2. Wenn Sie das Anschreiben doch brauchen, nehmen Sie die Ablehnung zurück."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 409,
+      "help": "errors/JP-REST-009",
+      "since": "1.9.0",
+      "tags": [
+        "restore"
+      ]
+    },
+    {
+      "code": "JP-REST-010",
+      "number": "004-013-010",
+      "key": "JP_REST_NOT_DECLINED",
+      "aliases": [
+        "not_abandoned"
+      ],
+      "level": "info",
+      "audience": "user",
+      "title": {
+        "ru": "Отменять нечего",
+        "uk": "Скасовувати нічого",
+        "en": "There is nothing to undo",
+        "de": "Es gibt nichts zurückzunehmen"
+      },
+      "cause": {
+        "ru": "Отменить можно только отказ от неотправленного восстановленного письма.",
+        "uk": "Скасувати можна лише відмову від ненадісланого відновленого листа.",
+        "en": "Only a refusal of an unsent restored letter can be undone.",
+        "de": "Zurücknehmen lässt sich nur die Ablehnung eines nicht gesendeten wiederhergestellten Anschreibens."
+      },
+      "action": {
+        "ru": "1. Обновите страницу.",
+        "uk": "1. Оновіть сторінку.",
+        "en": "1. Refresh the page.",
+        "de": "1. Laden Sie die Seite neu."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 409,
+      "help": "errors/JP-REST-010",
+      "since": "1.9.0",
+      "tags": [
+        "restore"
+      ]
     }
   ]
 }

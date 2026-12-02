@@ -1288,6 +1288,110 @@
         "send",
         "mail"
       ]
+    },
+    {
+      "code": "JP-SEND-025",
+      "number": "004-006-025",
+      "key": "JP_NO_MAIL_SERVER",
+      "aliases": [
+        "to_email.no_mail_server"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "У адреса получателя нет почтового сервера",
+        "uk": "В адреси одержувача немає поштового сервера",
+        "en": "The recipient address has no mail server",
+        "de": "Die Empfängeradresse hat keinen Mailserver"
+      },
+      "cause": {
+        "ru": "Письма на этот адрес не доставляются — скорее всего, в части после знака @ опечатка. Письмо не отправлено.",
+        "uk": "Листи на цю адресу не доставляються — найімовірніше, у частині після знака @ помилка. Лист не надіслано.",
+        "en": "Mail to this address cannot be delivered; most likely there is a typo after the @ sign. The letter was not sent.",
+        "de": "E-Mails an diese Adresse werden nicht zugestellt; wahrscheinlich ist nach dem @-Zeichen ein Tippfehler. Das Anschreiben wurde nicht gesendet."
+      },
+      "action": {
+        "ru": "1. Проверьте адрес получателя.\n2. Исправьте опечатку и сохраните.\n3. Отправьте письмо снова.",
+        "uk": "1. Перевірте адресу одержувача.\n2. Виправте помилку і збережіть.\n3. Надішліть лист знову.",
+        "en": "1. Check the recipient address.\n2. Fix the typo and save.\n3. Send the letter again.",
+        "de": "1. Prüfen Sie die Empfängeradresse.\n2. Korrigieren Sie den Tippfehler und speichern Sie.\n3. Senden Sie das Anschreiben erneut."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-SEND-025",
+      "since": "1.9.0",
+      "tags": [
+        "send"
+      ]
+    },
+    {
+      "code": "JP-SEND-026",
+      "number": "004-006-026",
+      "key": "JP_INITIATIVE_NOT_ACCEPTED",
+      "aliases": [
+        "company.initiative_not_accepted"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Компания не принимает инициативные заявки",
+        "uk": "Компанія не приймає ініціативні заявки",
+        "en": "The company does not accept unsolicited applications",
+        "de": "Das Unternehmen nimmt keine Initiativbewerbungen an"
+      },
+      "cause": {
+        "ru": "Компания пишет, что не принимает заявки без вакансии. Письмо не отправлено.",
+        "uk": "Компанія пише, що не приймає заявок без вакансії. Лист не надіслано.",
+        "en": "The company states that it does not accept applications without a vacancy. The letter was not sent.",
+        "de": "Das Unternehmen gibt an, keine Bewerbungen ohne Stelle anzunehmen. Das Anschreiben wurde nicht gesendet."
+      },
+      "action": {
+        "ru": "1. Найдите у этой компании подходящую вакансию.\n2. Откликнитесь на неё.",
+        "uk": "1. Знайдіть у цієї компанії відповідну вакансію.\n2. Відгукніться на неї.",
+        "en": "1. Find a suitable vacancy at this company.\n2. Apply to it.",
+        "de": "1. Suchen Sie bei diesem Unternehmen eine passende Stelle.\n2. Bewerben Sie sich darauf."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-SEND-026",
+      "since": "1.9.0",
+      "tags": [
+        "send"
+      ]
     }
   ]
 }

@@ -808,6 +808,223 @@
         "files",
         "storage"
       ]
+    },
+    {
+      "code": "JP-FILE-016",
+      "number": "004-007-016",
+      "key": "JP_FILE_TOO_BIG",
+      "aliases": [
+        "file.size"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Файл слишком большой",
+        "uk": "Файл завеликий",
+        "en": "The file is too large",
+        "de": "Die Datei ist zu groß"
+      },
+      "cause": {
+        "ru": "Файл больше {mb} МБ.",
+        "uk": "Файл більший за {mb} МБ.",
+        "en": "The file is larger than {mb} MB.",
+        "de": "Die Datei ist größer als {mb} MB."
+      },
+      "action": {
+        "ru": "1. Уменьшите файл, например сохраните его заново с меньшими картинками.\n2. Загрузите его снова.",
+        "uk": "1. Зменште файл, наприклад збережіть його заново з меншими зображеннями.\n2. Завантажте його знову.",
+        "en": "1. Make the file smaller, for example save it again with smaller pictures.\n2. Upload it again.",
+        "de": "1. Verkleinern Sie die Datei, zum Beispiel speichern Sie sie mit kleineren Bildern neu.\n2. Laden Sie sie erneut hoch."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-FILE-016",
+      "since": "1.9.0",
+      "tags": [
+        "files"
+      ],
+      "params": {
+        "mb": "int"
+      }
+    },
+    {
+      "code": "JP-FILE-017",
+      "number": "004-007-017",
+      "key": "JP_FOLDER_FILE_NOT_PDF",
+      "aliases": [
+        "file_ids.mappe_not_pdf"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "В папку документов попадают только PDF",
+        "uk": "До теки документів потрапляють лише PDF",
+        "en": "Only PDF files go into the document folder",
+        "de": "In die Bewerbungsmappe kommen nur PDF-Dateien"
+      },
+      "cause": {
+        "ru": "Файл «{name}» — не PDF.",
+        "uk": "Файл «{name}» — не PDF.",
+        "en": "The file “{name}” is not a PDF.",
+        "de": "Die Datei „{name}“ ist kein PDF."
+      },
+      "action": {
+        "ru": "1. Снимите отметку с этого файла или загрузите его как PDF.\n2. Соберите папку снова.",
+        "uk": "1. Зніміть позначку з цього файлу або завантажте його як PDF.\n2. Зберіть теку знову.",
+        "en": "1. Untick this file or upload it as a PDF.\n2. Build the folder again.",
+        "de": "1. Entfernen Sie das Häkchen bei dieser Datei oder laden Sie sie als PDF hoch.\n2. Erstellen Sie die Mappe erneut."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-FILE-017",
+      "since": "1.9.0",
+      "tags": [
+        "files"
+      ],
+      "params": {
+        "name": "str"
+      }
+    },
+    {
+      "code": "JP-FILE-018",
+      "number": "004-007-018",
+      "key": "JP_FOLDER_TOO_BIG",
+      "aliases": [
+        "file_ids.mappe_size",
+        "file_ids.mappe_too_many_pages"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Папка документов получилась слишком большой",
+        "uk": "Тека документів вийшла завеликою",
+        "en": "The document folder is too large",
+        "de": "Die Bewerbungsmappe ist zu groß"
+      },
+      "cause": {
+        "ru": "В одном файле папки слишком много мегабайт или страниц для отправки.",
+        "uk": "В одному файлі теки забагато мегабайтів або сторінок для надсилання.",
+        "en": "The single folder file has too many megabytes or pages to send.",
+        "de": "Die Mappe in einer Datei hat zu viele Megabyte oder Seiten zum Versenden."
+      },
+      "action": {
+        "ru": "1. Снимите отметку с части файлов или загрузите уменьшенные копии.\n2. Соберите папку снова.",
+        "uk": "1. Зніміть позначку з частини файлів або завантажте зменшені копії.\n2. Зберіть теку знову.",
+        "en": "1. Untick some files or upload smaller copies.\n2. Build the folder again.",
+        "de": "1. Entfernen Sie bei einigen Dateien das Häkchen oder laden Sie verkleinerte Kopien hoch.\n2. Erstellen Sie die Mappe erneut."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-FILE-018",
+      "since": "1.9.0",
+      "tags": [
+        "files"
+      ]
+    },
+    {
+      "code": "JP-FILE-019",
+      "number": "004-007-019",
+      "key": "JP_FOLDER_FILE_UNREADABLE",
+      "aliases": [
+        "file_ids.mappe_encrypted",
+        "file_ids.mappe_unreadable",
+        "file_ids.mappe_no_pages"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Один из файлов папки не читается",
+        "uk": "Один із файлів теки не читається",
+        "en": "One of the folder files cannot be read",
+        "de": "Eine Datei der Mappe ist nicht lesbar"
+      },
+      "cause": {
+        "ru": "Файл защищён паролем, повреждён или в нём нет страниц.",
+        "uk": "Файл захищено паролем, пошкоджено або в ньому немає сторінок.",
+        "en": "The file is password-protected, damaged or has no pages.",
+        "de": "Die Datei ist mit einem Passwort geschützt, beschädigt oder hat keine Seiten."
+      },
+      "action": {
+        "ru": "1. Снимите защиту паролем или сохраните файл заново.\n2. Загрузите его снова.\n3. Соберите папку снова.",
+        "uk": "1. Зніміть захист паролем або збережіть файл заново.\n2. Завантажте його знову.\n3. Зберіть теку знову.",
+        "en": "1. Remove the password or save the file again.\n2. Upload it again.\n3. Build the folder again.",
+        "de": "1. Entfernen Sie den Passwortschutz oder speichern Sie die Datei neu.\n2. Laden Sie sie erneut hoch.\n3. Erstellen Sie die Mappe erneut."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-FILE-019",
+      "since": "1.9.0",
+      "tags": [
+        "files"
+      ]
     }
   ]
 }

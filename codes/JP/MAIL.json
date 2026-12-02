@@ -1376,6 +1376,214 @@
         "mail",
         "settings"
       ]
+    },
+    {
+      "code": "JP-MAIL-027",
+      "number": "004-002-027",
+      "key": "JP_MAIL_NOT_LINKED",
+      "aliases": [
+        "not_linked"
+      ],
+      "level": "info",
+      "audience": "user",
+      "title": {
+        "ru": "Письмо уже не привязано к заявке",
+        "uk": "Лист уже не прив'язаний до заявки",
+        "en": "The message is no longer linked to an application",
+        "de": "Die Nachricht ist keiner Bewerbung mehr zugeordnet"
+      },
+      "cause": {
+        "ru": "Пока страница была открыта, привязку уже сняли.",
+        "uk": "Поки сторінка була відкрита, прив'язку вже зняли.",
+        "en": "The link was removed while the page was open.",
+        "de": "Die Zuordnung wurde entfernt, während die Seite geöffnet war."
+      },
+      "action": {
+        "ru": "1. Обновите страницу.",
+        "uk": "1. Оновіть сторінку.",
+        "en": "1. Refresh the page.",
+        "de": "1. Laden Sie die Seite neu."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 409,
+      "help": "errors/JP-MAIL-027",
+      "since": "1.9.0",
+      "tags": [
+        "mail"
+      ]
+    },
+    {
+      "code": "JP-MAIL-028",
+      "number": "004-002-028",
+      "key": "JP_MAIL_LINKED_BY_PROGRAM",
+      "aliases": [
+        "not_manual"
+      ],
+      "level": "info",
+      "audience": "user",
+      "title": {
+        "ru": "Это письмо привязала программа",
+        "uk": "Цей лист прив'язала програма",
+        "en": "The program linked this message",
+        "de": "Das Programm hat diese Nachricht zugeordnet"
+      },
+      "cause": {
+        "ru": "Программа сама связала письмо с заявкой по переписке или адресу. Отвязать можно только письмо, которое привязали вы.",
+        "uk": "Програма сама пов'язала лист із заявкою за листуванням або адресою. Відв'язати можна лише лист, який прив'язали ви.",
+        "en": "The program linked the message to the application by the conversation or the address. Only a message you linked yourself can be unlinked.",
+        "de": "Das Programm hat die Nachricht anhand des Verlaufs oder der Adresse zugeordnet. Lösen lässt sich nur eine Nachricht, die Sie selbst zugeordnet haben."
+      },
+      "action": {
+        "ru": "1. Оставьте привязку как есть.\n2. Если письмо относится к другой заявке, сообщите об этом в поддержку.",
+        "uk": "1. Залиште прив'язку як є.\n2. Якщо лист стосується іншої заявки, повідомте про це в підтримку.",
+        "en": "1. Leave the link as it is.\n2. If the message belongs to another application, tell support.",
+        "de": "1. Lassen Sie die Zuordnung, wie sie ist.\n2. Wenn die Nachricht zu einer anderen Bewerbung gehört, melden Sie es dem Support."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 409,
+      "help": "errors/JP-MAIL-028",
+      "since": "1.9.0",
+      "tags": [
+        "mail"
+      ]
+    },
+    {
+      "code": "JP-MAIL-029",
+      "number": "004-002-029",
+      "key": "JP_MAIL_REPLY_EXISTS",
+      "aliases": [
+        "reply_exists"
+      ],
+      "level": "info",
+      "audience": "user",
+      "title": {
+        "ru": "На письмо уже есть ответ",
+        "uk": "На лист уже є відповідь",
+        "en": "The message already has a reply",
+        "de": "Auf die Nachricht gibt es schon eine Antwort"
+      },
+      "cause": {
+        "ru": "Ответ на это письмо уже написан или отправлен, поэтому отвязать письмо нельзя.",
+        "uk": "Відповідь на цей лист уже написано або надіслано, тому відв'язати лист не можна.",
+        "en": "A reply to this message has already been written or sent, so the message cannot be unlinked.",
+        "de": "Eine Antwort auf diese Nachricht wurde schon geschrieben oder gesendet, daher lässt sie sich nicht lösen."
+      },
+      "action": {
+        "ru": "1. Оставьте привязку как есть.",
+        "uk": "1. Залиште прив'язку як є.",
+        "en": "1. Leave the link as it is.",
+        "de": "1. Lassen Sie die Zuordnung, wie sie ist."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 409,
+      "help": "errors/JP-MAIL-029",
+      "since": "1.9.0",
+      "tags": [
+        "mail"
+      ]
+    },
+    {
+      "code": "JP-MAIL-030",
+      "number": "004-002-030",
+      "key": "JP_MAIL_STATUS_APPLIED",
+      "aliases": [
+        "status_applied"
+      ],
+      "level": "info",
+      "audience": "user",
+      "title": {
+        "ru": "Письмо уже изменило статус заявки",
+        "uk": "Лист уже змінив статус заявки",
+        "en": "The message already changed the application status",
+        "de": "Die Nachricht hat den Bewerbungsstatus schon geändert"
+      },
+      "cause": {
+        "ru": "По этому письму уже изменён статус заявки, поэтому отвязать письмо нельзя.",
+        "uk": "За цим листом уже змінено статус заявки, тому відв'язати лист не можна.",
+        "en": "The application status was already changed by this message, so the message cannot be unlinked.",
+        "de": "Der Bewerbungsstatus wurde durch diese Nachricht schon geändert, daher lässt sie sich nicht lösen."
+      },
+      "action": {
+        "ru": "1. Оставьте привязку как есть.\n2. Если статус неверный, измените его в заявке вручную.",
+        "uk": "1. Залиште прив'язку як є.\n2. Якщо статус неправильний, змініть його в заявці вручну.",
+        "en": "1. Leave the link as it is.\n2. If the status is wrong, change it in the application by hand.",
+        "de": "1. Lassen Sie die Zuordnung, wie sie ist.\n2. Wenn der Status falsch ist, ändern Sie ihn in der Bewerbung von Hand."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 409,
+      "help": "errors/JP-MAIL-030",
+      "since": "1.9.0",
+      "tags": [
+        "mail"
+      ]
     }
   ]
 }

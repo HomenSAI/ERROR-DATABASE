@@ -365,6 +365,58 @@
       "tags": [
         "send-protection"
       ]
+    },
+    {
+      "code": "JP-PROT-008",
+      "number": "004-012-008",
+      "key": "JP_PROT_BAD_KIND",
+      "aliases": [
+        "kind.kind"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Не выбран вид записи",
+        "uk": "Не вибрано вид запису",
+        "en": "No entry type selected",
+        "de": "Keine Art des Eintrags gewählt"
+      },
+      "cause": {
+        "ru": "В списке «не писать сюда» бывают компании, адреса и почтовые домены.",
+        "uk": "У списку «не писати сюди» бувають компанії, адреси та поштові домени.",
+        "en": "The “do not contact” list holds companies, addresses and mail domains.",
+        "de": "Die Liste „hier nicht schreiben“ enthält Unternehmen, Adressen und Mail-Domains."
+      },
+      "action": {
+        "ru": "1. Выберите вид записи.\n2. Сохраните снова.",
+        "uk": "1. Виберіть вид запису.\n2. Збережіть знову.",
+        "en": "1. Choose the entry type.\n2. Save again.",
+        "de": "1. Wählen Sie die Art des Eintrags.\n2. Speichern Sie erneut."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-PROT-008",
+      "since": "1.9.0",
+      "tags": [
+        "protection"
+      ]
     }
   ]
 }

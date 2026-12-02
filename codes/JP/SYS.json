@@ -1197,6 +1197,111 @@
       "tags": [
         "request"
       ]
+    },
+    {
+      "code": "JP-SYS-024",
+      "number": "004-014-024",
+      "key": "JP_TRASH_RESTORE_CONFLICT",
+      "aliases": [
+        "trash_restore_conflict"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Запись из корзины не вернуть",
+        "uk": "Запис із кошика не повернути",
+        "en": "The item cannot be restored from the trash",
+        "de": "Der Eintrag kann nicht aus dem Papierkorb zurückgeholt werden"
+      },
+      "cause": {
+        "ru": "На её месте уже есть другая запись, запись, к которой она относилась, удалена, или копия в корзине повреждена.",
+        "uk": "На її місці вже є інший запис, запис, до якого вона належала, видалено, або копія в кошику пошкоджена.",
+        "en": "Another item already takes its place, the item it belonged to was deleted, or the copy in the trash is damaged.",
+        "de": "An seiner Stelle steht bereits ein anderer Eintrag, der zugehörige Eintrag wurde gelöscht oder die Kopie im Papierkorb ist beschädigt."
+      },
+      "action": {
+        "ru": "1. Проверьте, нет ли такой записи уже на своём месте.\n2. Если запись нужна, создайте её заново.",
+        "uk": "1. Перевірте, чи немає такого запису вже на своєму місці.\n2. Якщо запис потрібен, створіть його заново.",
+        "en": "1. Check whether such an item is already in its place.\n2. If you need the item, create it again.",
+        "de": "1. Prüfen Sie, ob ein solcher Eintrag schon an seiner Stelle steht.\n2. Wenn Sie den Eintrag brauchen, legen Sie ihn neu an."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 409,
+      "help": "errors/JP-SYS-024",
+      "since": "1.9.0",
+      "tags": [
+        "trash"
+      ]
+    },
+    {
+      "code": "JP-SYS-025",
+      "number": "004-014-025",
+      "key": "JP_TRASH_RESTORE_ROOM",
+      "aliases": [
+        "file.trash_restore_room"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Файл не вернуть: нет места",
+        "uk": "Файл не повернути: немає місця",
+        "en": "The file cannot be restored: no room",
+        "de": "Die Datei kann nicht zurückgeholt werden: kein Platz"
+      },
+      "cause": {
+        "ru": "В «Моих документах» не хватает места или уже слишком много файлов.",
+        "uk": "У «Моїх документах» бракує місця або вже забагато файлів.",
+        "en": "“My documents” has no room left or already holds too many files.",
+        "de": "In „Meine Dokumente“ ist kein Platz mehr oder es sind schon zu viele Dateien."
+      },
+      "action": {
+        "ru": "1. Удалите ненужные файлы в «Моих документах».\n2. Верните файл из корзины снова.",
+        "uk": "1. Видаліть непотрібні файли в «Моїх документах».\n2. Поверніть файл із кошика знову.",
+        "en": "1. Delete files you no longer need in “My documents”.\n2. Restore the file from the trash again.",
+        "de": "1. Löschen Sie nicht mehr benötigte Dateien in „Meine Dokumente“.\n2. Holen Sie die Datei erneut aus dem Papierkorb."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-SYS-025",
+      "since": "1.9.0",
+      "tags": [
+        "trash",
+        "files"
+      ]
     }
   ]
 }
