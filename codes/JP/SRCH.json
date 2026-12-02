@@ -232,16 +232,16 @@
         "de": "Der Adzuna-Schlüssel ist ungültig"
       },
       "cause": {
-        "ru": "Нужны оба значения — app_id и app_key, и они не должны быть слишком длинными. Чтобы удалить ключ, оставьте оба поля пустыми.",
-        "uk": "Потрібні обидва значення — app_id і app_key, і вони не мають бути надто довгими. Щоб видалити ключ, залиште обидва поля порожніми.",
-        "en": "Both values are needed, app_id and app_key, and they must not be too long. To remove the key, leave both fields empty.",
-        "de": "Beide Werte sind nötig, app_id und app_key, und sie dürfen nicht zu lang sein. Zum Entfernen des Schlüssels lassen Sie beide Felder leer."
+        "ru": "Нужны оба значения — app_id и app_key, и они не должны быть слишком длинными. Ключ удаляется отдельной кнопкой «Удалить ключ».",
+        "uk": "Потрібні обидва значення — app_id і app_key, і вони не мають бути надто довгими. Ключ видаляється окремою кнопкою «Видалити ключ».",
+        "en": "Both values are needed, app_id and app_key, and they must not be too long. The key is removed with the separate “Remove key” button.",
+        "de": "Beide Werte sind nötig, app_id und app_key, und sie dürfen nicht zu lang sein. Der Schlüssel wird mit der eigenen Schaltfläche „Schlüssel entfernen“ entfernt."
       },
       "action": {
-        "ru": "1. Проверьте оба значения на сайте Adzuna.\n2. Введите их снова.",
-        "uk": "1. Перевірте обидва значення на сайті Adzuna.\n2. Введіть їх знову.",
-        "en": "1. Check both values on the Adzuna website.\n2. Enter them again.",
-        "de": "1. Prüfen Sie beide Werte auf der Adzuna-Website.\n2. Geben Sie sie erneut ein."
+        "ru": "1. Проверьте оба значения на сайте Adzuna.\n2. Введите их снова.\n3. Чтобы удалить ключ, оставьте поля пустыми и нажмите «Удалить ключ».",
+        "uk": "1. Перевірте обидва значення на сайті Adzuna.\n2. Введіть їх знову.\n3. Щоб видалити ключ, залиште поля порожніми і натисніть «Видалити ключ».",
+        "en": "1. Check both values on the Adzuna website.\n2. Enter them again.\n3. To remove the key, leave the fields empty and press “Remove key”.",
+        "de": "1. Prüfen Sie beide Werte auf der Adzuna-Website.\n2. Geben Sie sie erneut ein.\n3. Zum Entfernen lassen Sie die Felder leer und drücken „Schlüssel entfernen“."
       },
       "escalation": [
         {
@@ -425,6 +425,61 @@
       "tags": [
         "search"
       ]
+    },
+    {
+      "code": "JP-SRCH-009",
+      "number": "004-004-009",
+      "key": "JP_VACANCY_PAGE_TOO_LONG",
+      "aliases": [
+        "description.page_too_long"
+      ],
+      "level": "warn",
+      "audience": "user",
+      "title": {
+        "ru": "Текст вакансии слишком длинный",
+        "uk": "Текст вакансії задовгий",
+        "en": "The vacancy text is too long",
+        "de": "Der Stellentext ist zu lang"
+      },
+      "cause": {
+        "ru": "Вставленный текст длиннее {limit} знаков.",
+        "uk": "Вставлений текст довший за {limit} знаків.",
+        "en": "The pasted text is longer than {limit} characters.",
+        "de": "Der eingefügte Text ist länger als {limit} Zeichen."
+      },
+      "action": {
+        "ru": "1. Вставьте только текст объявления, без остальной страницы.\n2. Сохраните вакансию снова.",
+        "uk": "1. Вставте лише текст оголошення, без решти сторінки.\n2. Збережіть вакансію знову.",
+        "en": "1. Paste only the text of the job ad, without the rest of the page.\n2. Save the vacancy again.",
+        "de": "1. Fügen Sie nur den Text der Anzeige ein, ohne den Rest der Seite.\n2. Speichern Sie die Stelle erneut."
+      },
+      "escalation": [
+        {
+          "to": "self",
+          "when": "всегда первым"
+        },
+        {
+          "to": "ai",
+          "assistant": "any",
+          "prompt": "analyze-error/v1",
+          "data": [
+            "code",
+            "params",
+            "app_version",
+            "os"
+          ]
+        }
+      ],
+      "retryable": false,
+      "http_status": 422,
+      "help": "errors/JP-SRCH-009",
+      "since": "1.9.0",
+      "tags": [
+        "search"
+      ],
+      "params": {
+        "limit": "int"
+      }
     }
   ]
 }
